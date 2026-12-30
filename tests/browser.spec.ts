@@ -93,3 +93,20 @@ test("bottom pagination brings the new results into view", async ({ page }) => {
 	await page.getByLabel("Previous page").first().click();
 	await expect(page.locator(".summary")).toContainText("1–12");
 });
+
+test("spacing variants preserve the five distinct Chandika Textiles records", async ({
+	page,
+}) => {
+	const input = page.getByRole("textbox");
+	const codes = page.locator(".row code");
+	await input.fill("Chandika Textiles");
+	await expect(codes).toHaveCount(5);
+	const expected = await codes.allTextContents();
+	for (const query of ["ChandikaTextiles", "Ch andika Textiles"]) {
+		await input.fill(query);
+		await expect(codes).toHaveText(expected);
+		await expect(input).toHaveValue(query);
+	}
+	await page.getByLabel("State", { exact: true }).selectOption("Karnataka");
+	await expect(codes).toHaveText(["U48131KA2018PTC181652"]);
+});

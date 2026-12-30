@@ -50,6 +50,34 @@ export function distance(a: string, b: string, max: number) {
 }
 type Match = { reason: string; rank: number; former: boolean; edits: number };
 export type Result = Match & { company: Company };
+// Compare whole consecutive words. Skip exactly one boundary on one side.
+// Never use prefix or edit-distance matching on the repaired text.
+function spacingMatch(query: string[], words: string[]) {
+	if (query.length > words.length + 1) return false;
+	for (let start = 0; start < words.length; start++) {
+		let i = 0,
+			j = start,
+			repaired = false;
+		while (i < query.length && j < words.length) {
+			if (query[i] === words[j]) {
+				i++;
+				j++;
+				continue;
+			}
+			if (repaired) break;
+			if (j + 1 < words.length && query[i] === words[j] + words[j + 1]) {
+				i++;
+				j += 2;
+			} else if (i + 1 < query.length && query[i] + query[i + 1] === words[j]) {
+				i += 2;
+				j++;
+			} else break;
+			repaired = true;
+		}
+		if (repaired && i === query.length) return true;
+	}
+	return false;
+}
 function matchName(
 	q: ReturnType<typeof entry>,
 	target: ReturnType<typeof entry>,
@@ -62,6 +90,15 @@ function matchName(
 			edits: 0,
 			former,
 			reason: label,
+		};
+	if (q.normalized.length >= 6 && spacingMatch(q.words, target.words))
+		return {
+			rank: 3,
+			edits: 0,
+			former,
+			reason: former
+				? "Former name · spacing adjusted"
+				: "Name · spacing adjusted",
 		};
 	const remaining = [...target.words];
 	let prefix = false,

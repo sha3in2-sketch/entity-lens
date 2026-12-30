@@ -20,3 +20,7 @@ The applicant approved a static React and TypeScript workspace, a green visual i
 4. Regenerating compact JSON caused formatting checks to fail after the initial formatter pass. The generator now emits the expected indentation and newline.
 
 These notes document engineering decisions. Original conversations require separate exports.
+
+## One missing or extra space
+
+Both requested variants of Chandika Textiles returned zero before the change. The baseline query returns five distinct numbers, including two India variants. We compare consecutive words with one join on either side and show a spacing-adjusted label. Restricting the repair to a single boundary preserves the distinction between ChandikaTextiles and an incomplete fragment such as ChandikaTex. Tests compare the exact ordered identifiers, check Karnataka plus Active and cover a former name.

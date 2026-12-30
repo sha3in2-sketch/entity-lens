@@ -51,3 +51,7 @@ Search runs in memory. No accounts, cookies set by the app, analytics scripts, s
 ## Deployment
 
 Cloudflare Pages serves the contents of dist over HTTPS. This is a direct upload project. Git pushes alone do not refresh it. With an authorized Cloudflare session, run `npm run build` then `npx wrangler pages deploy dist --project-name entity-lens --branch main`. Verify the live site and response headers after each deployment. Inter is bundled locally under the [SIL Open Font License](public/Inter-LICENSE.txt).
+
+### Spacing recovery
+
+Try **ChandikaTextiles** or **Ch andika Textiles**. The spacing rule allows one missing or extra word boundary for normalized queries of at least six characters. All letters must match a consecutive sequence of whole words in a current or former name. The rule cannot also guess a typo, complete a partial word or skip another word. It ranks alongside whole-token matches, below exact and normalized names. Company numbers retain their own rules.

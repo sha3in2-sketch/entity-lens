@@ -81,3 +81,33 @@ test("bounds and noise", () => {
 test("a digit inside a name is not a company number", () => {
 	expect(find("Chand1ka Textiles")[0].company.name).toContain("Chandika");
 });
+
+test.each(["ChandikaTextiles", "Ch andika Textiles"])(
+	"one spacing error in %s",
+	(term) => {
+		const canonical = find("Chandika Textiles").map(
+			(r) => r.company.company_number,
+		);
+		expect(canonical).toHaveLength(5);
+		expect(find(term).map((r) => r.company.company_number)).toEqual(canonical);
+		expect(
+			find(term, "Karnataka", "Active").map((r) => r.company.company_number),
+		).toEqual(["U48131KA2018PTC181652"]);
+	},
+);
+test("spacing recovery respects whole words and former names", () => {
+	expect(
+		find("EverlineFoods").some(
+			(r) => r.former && r.company.old_name === "Everline Foods Pvt Ltd",
+		),
+	).toBe(true);
+	for (const term of [
+		"ChandikaTex",
+		"ChandkiaTextiles",
+		"Ch and ika Textiles",
+		"ChandikaTextilesIndia",
+		"andikaTextiles",
+		"ChandikaTextiles Private Limited extra",
+	])
+		expect(find(term)).toHaveLength(0);
+});
