@@ -23,3 +23,7 @@ A local Node run of scripts/benchmark.mjs measured 3.64 ms median and 11.63 ms p
 The initial build and clean rebuild emitted two module directive warnings from lucide-react for use client. This is an entirely client-rendered Vite application. Icons appeared in the inspected browser screenshots. No warnings were suppressed.
 
 Automated accessibility scans and emulated viewport checks do not establish full accessibility conformance or physical device compatibility. Safari, Firefox, assistive hardware and real corporate data were outside this run.
+
+## Public retest
+
+Cloudflare Pages deployment c59ac2b6 served the corrected bundle index-CJjaukao.js at the production URL. All 8 Playwright tests passed there in 27.3 seconds, including axe checks in four states. An anonymous request to the production page returned HTTP 200 and confirmed all five configured headers including Permissions-Policy. An anonymous request to GitHub returned HTTP 200 and exposed the source commit and test report. This verifies the app and repository only. Original conversation exports, chat links and the applicant video still require review.
