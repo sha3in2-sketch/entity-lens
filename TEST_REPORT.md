@@ -1,0 +1,25 @@
+# Verification · 30 December 2026
+
+Environment: Windows, Node 26.5.0, npm 11.17.0, Playwright with Microsoft Edge. The test commands are in the [setup guide](README.md).
+
+| Check | Observed result |
+| --- | --- |
+| CSV integrity | Source and copy SHA-256 both fad7d590ec092e0fd3c67a2cd499b39f7e7a84906cfc5357fde6277b1a572e09 |
+| Clean checkout | npm ci, TypeScript, production build, Biome and 7 Vitest tests passed |
+| Dependency audit | npm audit reported zero known vulnerabilities at test time |
+| Retrieval | 600 numbers, 600 names and 90 populated former names checked against their respective records |
+| Filters | All 40 state/status intersections plus individual and empty filters checked against independent counts |
+| Input cases | Quoted multiline CSV, wrong schema, duplicate ID, invalid date, extra column, punctuation, suffixes, adjacent swaps, omissions, insertions, substitutions, short prefixes, random strings and overlong text |
+| First public browser run | 6 passed, 1 failed. Invalid accessibility roles were identified and corrected |
+| Revised local build | 8 browser tests passed, including axe on browse, detail, filtered and empty states |
+| Viewports | 320, 390, 768, 1024 and 1440 CSS pixels. No document overflow in tested states |
+| Keyboard and interactions | Tab to search, Enter to open, clipboard comparison, Escape and focus return, pagination, filter recovery, HTML-like input and reload |
+| Hosting | Anonymous HTTP 200 on first live page and public repository. CSP, nosniff, no-referrer and DENY observed on Pages |
+
+## Timing and limitations
+
+A local Node run of scripts/benchmark.mjs measured 3.64 ms median and 11.63 ms p95 over 500 searches after warm-up. Ten fixed inputs include blank, prefix, typo, alias, number, near-number and no-match cases. This excludes rendering, initial download and index construction.
+
+The initial build and clean rebuild emitted two module directive warnings from lucide-react for use client. This is an entirely client-rendered Vite application. Icons appeared in the inspected browser screenshots. No warnings were suppressed.
+
+Automated accessibility scans and emulated viewport checks do not establish full accessibility conformance or physical device compatibility. Safari, Firefox, assistive hardware and real corporate data were outside this run.
