@@ -27,3 +27,7 @@ Automated accessibility scans and emulated viewport checks do not establish full
 ## Public retest
 
 Cloudflare Pages deployment c59ac2b6 served the corrected bundle index-CJjaukao.js at the production URL. All 8 Playwright tests passed there in 27.3 seconds, including axe checks in four states. An anonymous request to the production page returned HTTP 200 and confirmed all five configured headers including Permissions-Policy. An anonymous request to GitHub returned HTTP 200 and exposed the source commit and test report. This verifies the app and repository only. Original conversation exports, chat links and the applicant video still require review.
+
+## Spacing regression · f0b6bda
+
+The three new unit cases failed before implementation. All 10 tests, lint, type checking and build passed after the change. npm audit reported zero known vulnerabilities. On the first production run, one test timed out at the loading placeholder while the deployment was propagating. All 9 browser tests passed unchanged in 46.6 seconds on rerun against the production URL (Pages deployment ad429c88). Both ChandikaTextiles and Ch andika Textiles retained the same five ordered company numbers as Chandika Textiles. The Karnataka filter narrowed each to U48131KA2018PTC181652. Negative cases cover partial fragments, multiple boundary changes and combined spelling plus spacing errors.
