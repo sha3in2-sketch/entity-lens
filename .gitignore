@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+.wrangler/
+src/records.json
+test-results/
+playwright-report/
+*.log
+*.local
+.vscode/
